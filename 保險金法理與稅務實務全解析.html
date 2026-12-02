@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>保險金法理與稅務實務全解析（投影＆iPad 優化版）</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+        body {
+            font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+            line-height: 1.6;
+            background-color: #f1f5f9;
+            color: #1e293b;
+            overflow-x: hidden;
+            touch-action: manipulation;
+            padding-left: env(safe-area-inset-left);
+            padding-right: env(safe-area-inset-right);
+        }
+        /* Hide scrollbar for horizontal nav on iPad */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .card {
+            background: #ffffff;
+            border-radius: 1rem;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
+            padding: 2rem;
+            margin-bottom: 1.75rem;
+            border-top: 6px solid #1e3a8a;
+        }
+        .stage-card {
+            background: #ffffff;
+            border-radius: 1.15rem;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+        }
+        .card-civil { border-top-color: #0e7490; }
+        .card-tax { border-top-color: #b91c1c; }
+        .card-income { border-top-color: #b45309; }
+        .card-teal { border-top-color: #0f766e; }
+        .card-green { border-top-color: #047857; }
+        .card-purple { border-top-color: #7c3aed; }
+        .card-orange { border-top-color: #ea580c; }
+        .card-summary { border-top-color: #0f172a; }
+
+        .law-tag {
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 9999px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .tag-civil { background-color: #ecfeff; color: #155e75; border: 1px solid #a5f3fc; }
+        .tag-tax { background-color: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+        .tag-income { background-color: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+
+        .box-title {
+            font-weight: 700;
+            font-size: 1.15rem;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 6px;
+        }
+        .law-quote {
+            background-color: #f8fafc;
+            border-left: 4px solid #3b82f6;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 0.5rem 0.5rem 0;
+        }
+        .highlight-box-blue {
+            background-color: #eff6ff;
+            border-left: 5px solid #1d4ed8;
+            padding: 1.25rem;
+            margin: 1.25rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .highlight-box-amber {
+            background-color: #fffbeb;
+            border-left: 5px solid #f59e0b;
+            padding: 1.25rem;
+            margin: 1.25rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .math-box {
+            background-color: #f1f5f9;
+            border-left: 5px solid #334155;
+            padding: 1.25rem 1.5rem;
+            border-radius: 0 8px 8px 0;
+            font-size: 1rem;
+            margin: 1.25rem 0;
+        }
+
+        /* Touch-friendly Tab & Switch Navigation */
+        .tab-btn {
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            min-height: 40px;
+        }
+        .tab-btn.active {
+            background-color: #1e3a8a;
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(30, 58, 138, 0.3);
+        }
+        .switch-btn {
+            transition: all 0.2s ease;
+            min-height: 40px;
+        }
+        .switch-btn.active {
+            background-color: #0f172a;
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+        }
+        .chapter-section {
+            display: none;
+            animation: fadeIn 0.22s ease-in-out;
+        }
+        .chapter-section.active {
+            display: block;
+        }
+        .fade-panel {
+            animation: fadeIn 0.22s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Projection Single-Screen Mode */
+        body.projection-mode nav {
+            display: none !important;
+        }
+        body.projection-mode main {
+            padding: 0.75rem 1.25rem !important;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        body.projection-mode #overview-quick-links {
+            display: none !important;
+        }
+        body.projection-mode #exit-projection-btn {
+            display: inline-flex !important;
+        }
+
+        /* Print friendly: show all chapters */
+        @media print {
+            .no-print { display: none !important; }
+            body { background-color: #ffffff; padding: 0; }
+            .chapter-section { display: block !important; page-break-after: always; }
+            .chapter-section:last-child { page-break-after: auto; }
+            .card, .stage-card { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid; }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Top Sticky Navigation Bar (Compact for Single-Screen & iPad Touch) -->
+    <nav class="no-print sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+        <div class="max-w-[1400px] mx-auto px-3 md:px-5 py-2">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2 cursor-pointer" onclick="switchTab('overview')">
+                        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-blue-900 text-white font-black text-xs">CFP</span>
+                        <span class="font-bold text-slate-900 text-base md:text-lg tracking-tight">保險金法理與稅務實務全解析</span>
+                    </div>
+                    <!-- Mobile/iPad Portrait Projection Button -->
+                    <button onclick="toggleProjectionMode()" class="lg:hidden inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-amber-300">
+                        🖥️ 投影滿版
+                    </button>
+                </div>
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 lg:pb-0">
+                    <button onclick="switchTab('overview')" id="btn-overview" class="tab-btn active px-3 py-1.5 rounded-lg text-sm font-bold text-slate-700 bg-slate-100 hover:bg-slate-200">
+                        總覽首頁
+                    </button>
+                    <button onclick="switchTab('part1')" id="btn-part1" class="tab-btn px-3 py-1.5 rounded-lg text-sm font-bold text-slate-700 bg-slate-100 hover:bg-slate-200">
+                        第一篇：法理總整理
+                    </button>
+                    <button onclick="switchTab('part2')" id="btn-part2" class="tab-btn px-3 py-1.5 rounded-lg text-sm font-bold text-slate-700 bg-slate-100 hover:bg-slate-200">
+                        第二篇：遺產稅 vs 最低稅負
+                    </button>
+                    <button onclick="switchTab('part3')" id="btn-part3" class="tab-btn px-3 py-1.5 rounded-lg text-sm font-bold text-slate-700 bg-slate-100 hover:bg-slate-200">
+                        第三篇：最低稅負計算
+                    </button>
+                    <button onclick="switchTab('part4')" id="btn-part4" class="tab-btn px-3 py-1.5 rounded-lg text-sm font-bold text-slate-700 bg-slate-100 hover:bg-slate-200">
+                        第四篇：年金保險
+                    </button>
+                    <button onclick="switchTab('all')" id="btn-all" class="tab-btn px-3 py-1.5 rounded-lg text-sm font-bold text-blue-900 bg-blue-50 border border-blue-200 hover:bg-blue-100">
+                        全部展開
+                    </button>
+                    <button onclick="toggleProjectionMode()" class="hidden lg:inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-sm font-bold bg-slate-900 text-amber-300 hover:bg-slate-800 ml-1" title="一鍵切換單頁滿版投影">
+                        🖥️ 投影滿版
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="px-3 py-3 md:px-5 md:py-4">
+
+        <!-- ========================================================= -->
+        <!-- 總覽首頁：單頁投影 ＆ iPad 橫向一屏呈現 -->
+        <!-- ========================================================= -->
+        <article id="overview" class="chapter-section active max-w-[1400px] w-full mx-auto">
+            
+            <!-- Compact Header Row: Title Left + Switch Right on iPad Landscape & Projector -->
+            <header class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 mb-3">
+                <div class="text-center lg:text-left">
+                    <h1 class="text-2xl md:text-3xl font-black text-slate-900 tracking-tight leading-tight">
+                        身故保險金：一圖看懂「三大法理」
+                    </h1>
+                    <p class="text-slate-600 text-sm md:text-base mt-0.5">
+                        從「身故者」→「民事分配」→「所得稅（最低稅負制）」，一次拆解三道關卡
+                    </p>
+                </div>
+
+                <!-- Interactive Mode Switch + Exit Projection Button -->
+                <div class="no-print flex flex-wrap items-center justify-center lg:justify-end gap-2">
+                    <div class="inline-flex items-center gap-1 bg-white p-1 rounded-xl border border-slate-300 shadow-sm">
+                        <button id="btn-mode-households" onclick="setMode('households')" class="switch-btn active px-3.5 py-1.5 rounded-lg text-xs md:text-sm font-bold text-slate-700 hover:bg-slate-100">
+                            情境 A：3 個獨立申報戶（預設）
+                        </button>
+                        <button id="btn-mode-isolation" onclick="setMode('isolation')" class="switch-btn px-3.5 py-1.5 rounded-lg text-xs md:text-sm font-bold text-slate-700 hover:bg-slate-100">
+                            情境 B：1 受益人 vs 2 繼承人
+                        </button>
+                    </div>
+                    <button id="exit-projection-btn" onclick="toggleProjectionMode()" class="hidden items-center gap-1 px-3 py-2 rounded-xl text-xs md:text-sm font-bold bg-rose-600 text-white hover:bg-rose-700 shadow-sm">
+                        ✕ 結束投影
+                    </button>
+                </div>
+            </header>
+
+            <!-- Main 3-Block Diagram Container (Fits 100% in 16:9 Projector & iPad Landscape) -->
+            <div class="stage-card p-3.5 md:p-5 border border-slate-200">
+                
+                <!-- 3 Blocks + 2 Arrows Grid (lg:1024px+ triggers 3-column for iPad Landscape!) -->
+                <div class="grid grid-cols-1 lg:grid-cols-11 gap-3 items-stretch">
+
+                    <!-- ========================================================= -->
+                    <!-- 第一塊：身故者（1 個人形）→ 法理一：遺產稅 -->
+                    <!-- ========================================================= -->
+                    <div class="lg:col-span-3 flex flex-col justify-between bg-rose-50/80 border-2 border-rose-200 rounded-2xl p-3.5 md:p-4">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <span class="px-2.5 py-0.5 rounded-full bg-rose-700 text-white text-xs md:text-sm font-bold">第一塊：身故者</span>
+                                <span class="text-xs font-bold text-rose-800 bg-rose-100 px-2 py-0.5 rounded">稅務第一關</span>
+                            </div>
+
+                            <!-- 1 Person SVG (Compact for Single Screen) -->
+                            <div class="flex flex-row lg:flex-col items-center justify-center gap-3 lg:gap-1.5 my-2.5">
+                                <div class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-white border-4 border-rose-300 shadow-sm flex items-center justify-center shrink-0">
+                                    <svg class="w-10 h-10 md:w-12 md:h-12 text-rose-700" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+                                        <circle cx="32" cy="18" r="11"/>
+                                        <path d="M12 54c0-11.046 8.954-20 20-20s20 8.954 20 20v2H12v-2z"/>
+                                    </svg>
+                                </div>
+                                <div class="text-left lg:text-center">
+                                    <div class="text-lg font-black text-slate-900 leading-tight">被保險人（身故者）</div>
+                                    <div class="text-xs md:text-sm text-slate-600">檢視保單是否屬死者遺產</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Legal Pillar 1 -->
+                        <div class="bg-white rounded-xl p-3.5 border-l-4 border-rose-600 shadow-sm mt-2">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-rose-600 text-white text-xs font-black shrink-0">1</span>
+                                <h2 class="text-base md:text-lg font-black text-rose-900">法理一：遺產稅</h2>
+                            </div>
+                            <div class="text-xs font-bold text-rose-700 mb-1.5">《遺贈稅法》§16-9 ／ 《納保法》§7</div>
+                            <ul class="text-sm text-slate-700 space-y-1 leading-snug">
+                                <li>• <strong>免稅要件：</strong>境內人壽保險指定受益人，原則不計入遺產總額。</li>
+                                <li>• <strong>課稅地雷：</strong>實質課稅（高齡／重病／躉繳）、未指定受益人、要／被不同且要保人先身故、年金累積期返還保價金。</li>
+                                <li>• <strong>不重複原則：</strong>已併入遺產課稅者，不再課徵最低稅負。</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Arrow 1 -> 2 -->
+                    <div class="lg:col-span-1 flex flex-row lg:flex-col items-center justify-center py-0.5">
+                        <div class="text-xs font-bold text-slate-600 text-center hidden lg:block mb-1">身故給付<br>流向</div>
+                        <svg class="hidden lg:block w-8 h-8 text-cyan-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="3" y1="12" x2="20" y2="12"></line>
+                            <polyline points="14 6 20 12 14 18"></polyline>
+                        </svg>
+                        <div class="flex lg:hidden items-center gap-1.5 text-cyan-800 font-bold text-sm">
+                            <span>身故給付流向</span>
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <line x1="12" y1="3" x2="12" y2="20"></line>
+                                <polyline points="6 14 12 20 18 14"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- ========================================================= -->
+                    <!-- 第二塊：受益者／繼承人群像（3 個人形）→ 法理二：民事分配 -->
+                    <!-- ========================================================= -->
+                    <div class="lg:col-span-3 flex flex-col justify-between bg-cyan-50/80 border-2 border-cyan-200 rounded-2xl p-3.5 md:p-4">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <span class="px-2.5 py-0.5 rounded-full bg-cyan-800 text-white text-xs md:text-sm font-bold">第二塊：遺產受益者</span>
+                                <span id="block2-badge" class="text-xs font-bold text-cyan-900 bg-cyan-100 px-2 py-0.5 rounded">3 個獨立申報戶</span>
+                            </div>
+
+                            <!-- 3 People Visual (Dynamic via JS) -->
+                            <div id="block2-people" class="my-2 fade-panel"></div>
+                        </div>
+
+                        <!-- Legal Pillar 2 -->
+                        <div class="bg-white rounded-xl p-3.5 border-l-4 border-cyan-700 shadow-sm mt-2">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-cyan-700 text-white text-xs font-black shrink-0">2</span>
+                                <h2 class="text-base md:text-lg font-black text-cyan-900">法理二：民事分配</h2>
+                            </div>
+                            <div class="text-xs font-bold text-cyan-700 mb-1.5">《保險法》§112 ／ 《民法》繼承編</div>
+                            <div id="block2-text" class="text-sm text-slate-700 space-y-1 leading-snug fade-panel"></div>
+                        </div>
+                    </div>
+
+                    <!-- Arrow 2 -> 3 -->
+                    <div class="lg:col-span-1 flex flex-row lg:flex-col items-center justify-center py-0.5">
+                        <div class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded px-1.5 py-0.5 text-center hidden lg:block mb-1">免計遺產後<br>進入第二關</div>
+                        <svg class="hidden lg:block w-8 h-8 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="3" y1="12" x2="20" y2="12"></line>
+                            <polyline points="14 6 20 12 14 18"></polyline>
+                        </svg>
+                        <div class="flex lg:hidden items-center gap-1.5 text-amber-700 font-bold text-sm">
+                            <span>免計遺產後進入稅務第二關</span>
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <line x1="12" y1="3" x2="12" y2="20"></line>
+                                <polyline points="6 14 12 20 18 14"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- ========================================================= -->
+                    <!-- 第三塊：所得稅（最低稅負制）→ 法理三：個人基本稅額 -->
+                    <!-- ========================================================= -->
+                    <div class="lg:col-span-3 flex flex-col justify-between bg-amber-50/80 border-2 border-amber-200 rounded-2xl p-3.5 md:p-4">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <span class="px-2.5 py-0.5 rounded-full bg-amber-700 text-white text-xs md:text-sm font-bold">第三塊：所得稅</span>
+                                <span class="text-xs font-bold text-amber-900 bg-amber-100 px-2 py-0.5 rounded">稅務第二關</span>
+                            </div>
+
+                            <!-- AMT Visual Box (Dynamic via JS) -->
+                            <div id="block3-visual" class="my-2 fade-panel"></div>
+                        </div>
+
+                        <!-- Legal Pillar 3 -->
+                        <div class="bg-white rounded-xl p-3.5 border-l-4 border-amber-600 shadow-sm mt-2">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-amber-600 text-white text-xs font-black shrink-0">3</span>
+                                <h2 class="text-base md:text-lg font-black text-amber-900">法理三：最低稅負制</h2>
+                            </div>
+                            <div class="text-xs font-bold text-amber-700 mb-1.5">《所得基本稅額條例》§12、§13</div>
+                            <ul class="text-sm text-slate-700 space-y-1 leading-snug">
+                                <li>• <strong>啟動要件：</strong>95 年後投保且<strong>要保人 ≠ 受益人</strong>之人壽／年金險給付。</li>
+                                <li>• <strong>死亡給付門檻：</strong>按<strong>「每一申報戶」</strong>全年合計 <strong>3,740 萬</strong>以下免計入（113～115 年度）。</li>
+                                <li>• <strong>計算規則：</strong>超額併入綜所淨額等，扣 <strong>750 萬 × 20%</strong>，與一般所得稅額取高者繳納。</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Bottom Key Takeaway Strip (Dynamic via JS) -->
+                <div id="bottom-summary" class="mt-3.5 bg-slate-900 text-white rounded-xl px-4 py-3 fade-panel"></div>
+
+            </div>
+
+            <!-- Compact Quick Chapter Jump Bar -->
+            <div id="overview-quick-links" class="no-print mt-3 grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+                <button onclick="switchTab('part1')" class="text-left bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl px-3.5 py-2.5 shadow-sm transition">
+                    <div class="text-[11px] font-bold text-slate-500">PART 1</div>
+                    <div class="text-sm font-black text-slate-900">身故保險金的法理總整理 →</div>
+                </button>
+                <button onclick="switchTab('part2')" class="text-left bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl px-3.5 py-2.5 shadow-sm transition">
+                    <div class="text-[11px] font-bold text-slate-500">PART 2</div>
+                    <div class="text-sm font-black text-slate-900">遺產稅與最低稅負制之差異 →</div>
+                </button>
+                <button onclick="switchTab('part3')" class="text-left bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl px-3.5 py-2.5 shadow-sm transition">
+                    <div class="text-[11px] font-bold text-slate-500">PART 3</div>
+                    <div class="text-sm font-black text-slate-900">最低稅負制計算邏輯解密 →</div>
+                </button>
+                <button onclick="switchTab('part4')" class="text-left bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl px-3.5 py-2.5 shadow-sm transition">
+                    <div class="text-[11px] font-bold text-slate-500">PART 4</div>
+                    <div class="text-sm font-black text-slate-900">年金保險實務解析 →</div>
+                </button>
+            </div>
+        </article>
+
+        <!-- ========================================================= -->
+        <!-- 第一篇：身故保險金的法理總整理 -->
+        <!-- ========================================================= -->
+        <article id="part1" class="chapter-section max-w-5xl mx-auto">
+            <header class="mb-8 border-b-2 border-slate-300 pb-5 text-center">
+                <span class="inline-block px-3 py-1 rounded-full bg-slate-800 text-white text-xs font-bold tracking-wider mb-3">PART 1 ／ 第一篇</span>
+                <h1 class="text-3xl md:text-4xl font-black text-slate-900 mb-2">身故保險金的法理總整理</h1>
+                <p class="text-slate-600 text-lg md:text-xl">民法、保險法、遺產及贈與稅法、所得基本稅額條例 四大法源解析</p>
+            </header>
+
+            <!-- Slide 1: 民事分配篇 -->
+            <section class="card card-civil">
+                <div class="law-tag tag-civil">⚖️ 保險法 &amp; 民法（遺產分割、特留分與債務防禦）</div>
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mb-2">一、民事分配篇：指定受益人的資產隔離</h2>
+                <p class="mb-4 text-slate-600">釐清身故保險金在民事繼承上的財產歸屬，解決家族爭產與債權請求爭議。</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-5">
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                        <div class="box-title text-cyan-800">📌 核心法源依據</div>
+                        <ul class="list-disc pl-5 space-y-3 text-base">
+                            <li><strong>《保險法》第 112 條：</strong>保險金額約定於被保險人死亡時給付於其所指定之受益人者，其金額不得作為被保險人之遺產。</li>
+                            <li><strong>準用條款（嚴格依法條文義）：</strong>
+                                <ul class="list-circle pl-5 mt-1 space-y-1 text-sm text-slate-700">
+                                    <li><strong>傷害險（第 135 條）：</strong>明文準用第 112 條。</li>
+                                    <li><strong>年金險（第 135 條之 3 第 2 項）：</strong>僅限契約載有於被保險人死亡後<strong>「給付年金」</strong>者，始準用第 112 條。</li>
+                                    <li><span class="underline decoration-red-600 decoration-2 underline-offset-4"><strong>健康險（第 130 條）：</strong>條文<strong>未準用</strong>第 112 條。</span></li>
+                                </ul>
+                            </li>
+                            <li><strong>未指定之效果（第 113 條）：</strong>若未指定受益人（或受益人先於被保險人身故未變更），該筆保險金額即作為被保險人之遺產。</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                        <div class="box-title text-emerald-800">✅ 實務判決與效力邊界</div>
+                        <ul class="list-disc pl-5 space-y-3 text-base">
+                            <li><strong>受益人固有財產：</strong>符合法定要件並明確指定受益人時，身故保險金於事故發生瞬間直接歸屬受益人，原則上不列入被保險人遺產清冊。</li>
+                            <li><strong>特留分與債務防禦：</strong>依司法實務多數見解，該筆身故保險金<strong>不計入特留分</strong>計算，亦無須用以清償被保險人生前債務。</li>
+                            <li><strong>實務邊界提醒：</strong>
+                                <ul class="list-circle pl-5 mt-1 space-y-1 text-sm text-slate-700">
+                                    <li>若屬惡意脫產情事，債權人仍可能依《民法》第 244 條訴請撤銷；要保人生前之保價金亦面臨強制執行風險。</li>
+                                    <li><strong>年金險於「累積期間」身故返還之保單價值準備金</strong>，係契約終止返還保價金，非屬死亡後「給付年金」，不適用第 135 條之 3 準用第 112 條，<strong>民事與稅務上皆須列入遺產</strong>。</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 2: 遺產稅篇 -->
+            <section class="card card-tax">
+                <div class="law-tag tag-tax">💰 遺產及贈與稅法 &amp; 納稅者權利保護法（遺產稅）</div>
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mb-2">二、遺產稅篇：稅務第一關的實質審查</h2>
+                <p class="mb-4 text-slate-600">針對被繼承人（死者）遺留之財產課稅（最高邊際稅率 20%），判斷保單是否應併入遺產總額。</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-5">
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                        <div class="box-title text-blue-900">📌 免稅法源與查核武器</div>
+                        <ul class="list-disc pl-5 space-y-3 text-base">
+                            <li><strong>免稅依據（《遺贈稅法》第 16 條第 9 款）：</strong>明文規定「約定於被繼承人死亡時，給付其所指定受益人之<strong>人壽保險金額</strong>」，不計入遺產總額。<br>
+                            <span class="text-sm text-slate-600">（註：傷害險因《保險法》第 135 條準用第 112 條，實務上其身故給付亦不計入遺產；<strong>健康險則並無免計入遺產之財政部函釋</strong>，生前已發生未領取之醫療給付屬遺產。）</span></li>
+                            <li><strong>查核武器（《納保法》第 7 條）：</strong>稽徵機關得依實質課稅原則，認定納稅者基於規避稅捐目的所為之交易形式，按實質經濟事實課徵遺產稅。</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                        <div class="box-title text-red-800">❌ 實務併入遺產之三大情境</div>
+                        <ul class="list-disc pl-5 space-y-3 text-base">
+                            <li><strong>租稅規避（實質課稅）：</strong>投保情境符合國稅局歸納之查核特徵（如高齡、重病、躉繳、舉債、短期投保、保費高於或相當於保額等），經綜合判定具規避遺產稅意圖者，喪失免稅資格。</li>
+                            <li><strong>要／被保險人不同且要保人先身故：</strong>被保險人尚未身故，無死亡給付可言；保單價值準備金屬要保人所有之「<strong>其他一切有財產價值之權利</strong>」，依<strong>《遺贈稅法》第 1 條、第 4 條第 1 項及第 14 條</strong>（參照財政部台財稅字第 10100235920 號函意旨），依法計入要保人遺產總額。</li>
+                            <li><strong>生前債權與財產返還：</strong>生前已發生但未及領取之醫療理賠金，或<strong>年金險累積期間身故返還之保單價值準備金</strong>，均非屬死亡保險給付，依法<strong>皆須計入遺產</strong>。</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 3: 最低稅負制篇 -->
+            <section class="card card-income">
+                <div class="law-tag tag-income">📊 所得基本稅額條例（最低稅負制）</div>
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mb-2">三、最低稅負制篇：稅務第二關的所得申報</h2>
+                <p class="mb-4 text-slate-600">針對受益人（活著領錢的人）於保單免計入遺產後，檢視其個人基本所得稅負。</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-5">
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                        <div class="box-title text-amber-900">📌 法源與啟動條件</div>
+                        <ul class="list-disc pl-5 space-y-3 text-base">
+                            <li><strong>適用要件（第 12 條第 1 項第 2 款）：</strong>民國 95 年 1 月 1 日以後訂立，且<strong>「受益人與要保人非屬同一人」</strong>之人壽保險及年金保險給付。</li>
+                            <li><strong>死亡給付免計門檻：</strong>每一申報戶全年死亡給付合計在 <strong>3,740 萬元</strong>（113～115 年度標準）以下者，免予計入；超過部分計入個人基本所得額。<span class="text-slate-500 text-sm block mt-1">（註：非死亡給付如滿期金、生存年金等，則無此門檻，全額計入。）</span></li>
+                            <li><strong>基本所得扣除額（第 13 條）：</strong>個人基本所得額（含綜合所得淨額、海外所得、特定保險給付等）加總後，扣除 <strong>750 萬元</strong>（113～115 年度標準），乘以 20% 計算基本稅額，與一般所得稅額取高者繳納。</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                        <div class="box-title text-amber-800">💡 實務計算與規劃鐵律</div>
+                        <ul class="list-disc pl-5 space-y-3 text-base">
+                            <li><strong>先遺產、後所得：</strong>保單須先通過遺產稅關卡（免計入遺產），才會進入最低稅負制檢視；若已依實質課稅併入遺產課稅，則不重複課徵最低稅負。</li>
+                            <li><strong>免稅空間上限前提：</strong>僅在該申報戶當年度<strong>「綜合所得淨額為 0」且「無其他應計入項目」</strong>的前提下，單戶才有最高 4,490 萬（3,740 萬＋750 萬）的免稅空間。</li>
+                            <li><strong>分散申報戶戰術：</strong>3,740 萬門檻採<strong>「按申報戶」</strong>計算，妥善指定已成年且獨立申報所得稅之受益人，為合法放大免稅額度的關鍵。</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Summary Box -->
+            <section class="card card-summary bg-slate-900 text-white" style="background-color: #0f172a;">
+                <h2 class="text-2xl font-bold text-amber-300 mb-4">🎯 實務規劃核心檢核表</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-base">
+                    <div class="bg-slate-800 p-4 rounded-lg border border-slate-700">
+                        <div class="font-bold text-cyan-300 mb-1">1. 民事防線</div>
+                        <p class="text-slate-200">明確指定受益人，善用《保險法》第 112 條（及法定準用範圍）將身故保險金與遺產分割、特留分有效區隔。</p>
+                    </div>
+                    <div class="bg-slate-800 p-4 rounded-lg border border-slate-700">
+                        <div class="font-bold text-rose-300 mb-1">2. 遺產稅防線</div>
+                        <p class="text-slate-200">提早規劃避開實質課稅查核特徵，並審慎檢視「要／被保險人」架構與年金累積期保價金之遺產歸屬。</p>
+                    </div>
+                    <div class="bg-slate-800 p-4 rounded-lg border border-slate-700">
+                        <div class="font-bold text-amber-300 mb-1">3. 所得稅防線</div>
+                        <p class="text-slate-200">留意「要保人 ≠ 受益人」之最低稅負規定，善用成年獨立申報戶配置 3,740 萬門檻。</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="no-print flex justify-between mt-6">
+                <button onclick="switchTab('overview')" class="px-5 py-2.5 rounded-lg bg-slate-200 text-slate-800 font-bold hover:bg-slate-300 transition">
+                    ← 回到總覽首頁
+                </button>
+                <button onclick="switchTab('part2')" class="px-5 py-2.5 rounded-lg bg-blue-900 text-white font-bold hover:bg-blue-800 transition">
+                    下一篇：遺產稅與最低稅負制之差異 →
+                </button>
+            </div>
+        </article>
+
+        <!-- ========================================================= -->
+        <!-- 第二篇：遺產稅與最低稅負制之差異 -->
+        <!-- ========================================================= -->
+        <article id="part2" class="chapter-section max-w-5xl mx-auto">
+            <header class="mb-8 border-b-2 border-slate-300 pb-5 text-center">
+                <span class="inline-block px-3 py-1 rounded-full bg-blue-900 text-white text-xs font-bold tracking-wider mb-3">PART 2 ／ 第二篇</span>
+                <h1 class="text-3xl md:text-4xl font-black text-slate-900 mb-2">保險金課稅實務解析</h1>
+                <p class="text-slate-600 text-lg md:text-xl">遺產稅與最低稅負制（AMT）之關鍵差異</p>
+            </header>
+
+            <!-- Slide 1: 課稅標的與本質差異 -->
+            <section class="card">
+                <h2 class="text-2xl font-bold text-blue-900 mb-4 border-b pb-2">一、 稅目本質與法定要件差異</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                    <div class="bg-blue-50 p-6 rounded-xl border border-blue-200">
+                        <h3 class="text-2xl font-bold text-blue-800 mb-3">🏛️ 遺產稅（Estate Tax）</h3>
+                        <p class="font-bold mb-2 text-slate-700">課稅標的：被繼承人遺留之財產<br><span class="text-sm font-normal text-slate-600">（納稅義務人：繼承人、遺囑執行人或遺產管理人）</span></p>
+                        <p class="text-base">針對死者留下的整體財產課稅。在保險實務上，重點在於判斷這筆保險金「是否符合不計入遺產總額之法定要件」。</p>
+                        <ul class="list-disc pl-5 mt-3 space-y-1.5 text-base">
+                            <li><strong>免稅法源：</strong>《遺贈稅法》第 16 條第 9 款，指定受益人之<strong>境內人壽保險</strong>身故給付。</li>
+                            <li><strong>額度無上限：</strong>只要符合要件且無實質課稅問題，全數不計入遺產總額。</li>
+                            <li><strong>常見地雷：</strong>實質課稅八大樣態（重病、高齡、舉債、躉繳等）、未指定受益人、<strong>要／被保險人不同且要保人先身故</strong>（依遺贈稅法第 1 條、第 4 條第 1 項及第 14 條，保價金計入要保人遺產）、境外保單。</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-amber-50 p-6 rounded-xl border border-amber-200">
+                        <h3 class="text-2xl font-bold text-amber-800 mb-3">💰 最低稅負制（個人 AMT）</h3>
+                        <p class="font-bold mb-2 text-slate-700">課稅對象：受益人（活著領錢的申報戶）<br><span class="text-sm font-normal text-slate-600">（法源：《所得基本稅額條例》第 12 條）</span></p>
+                        <p class="text-base">屬於「個人所得稅」的補充機制。當受益人領到免課遺產稅的高額保險金時，國稅局檢視該申報戶是否須補繳基本稅額。</p>
+                        <ul class="list-disc pl-5 mt-3 space-y-1.5 text-base">
+                            <li><strong>適用範圍：</strong>民國 95 年後訂立、<strong>「要保人與受益人非屬同一人」</strong>之人壽及年金險給付。</li>
+                            <li><strong>死亡給付門檻：</strong>每一申報戶全年合計 <strong>3,740 萬</strong>以下免計入（113～115 年度標準）；<strong>非死亡給付（如滿期金、生存金）則無此免稅額</strong>。</li>
+                            <li><strong>計算邏輯：</strong>超過部分須與「綜合所得淨額」等項目合併，扣除 <strong>750 萬</strong>後乘上 20%，再與一般所得稅額比較，<strong>僅就差額補繳</strong>。</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 2: 實務規劃順序與關係人對照 -->
+            <section class="card">
+                <h2 class="text-2xl font-bold text-blue-900 mb-4 border-b pb-2">二、 實務規劃順序與不重複課稅原則</h2>
+                
+                <div class="highlight-box-blue">
+                    <p class="font-bold text-blue-900 text-xl mb-1">💡 規劃鐵律：先過「遺產稅」，再看「最低稅負制」</p>
+                    <p class="text-slate-700">依財政部實務見解，同一筆死亡保險給付不會同時被課徵「遺產稅」又被課徵「最低稅負制（所得稅）」。</p>
+                </div>
+
+                <ul class="list-disc pl-6 space-y-4 text-base md:text-lg mt-5">
+                    <li><strong>第一關（遺產稅檢核）：</strong>若保單因未指定受益人，或遭國稅局依「實質課稅原則」核定併入遺產，該筆保險金將與其他遺產合併計算遺產稅（累進稅率 10%～20%）。<span class="text-red-600 font-bold">既已計入遺產課稅，受益人即免再計入個人基本所得額（避免重複課稅）。</span></li>
+                    <li><strong>第二關（最低稅負制檢核）：</strong>若保單順利通過第一關，成功免計入遺產總額，且屬於「民國 95 年後投保」及「要保人 ≠ 受益人」之架構，此時才須檢視該受益人申報戶全年領取的死亡給付是否超過 3,740 萬元。<span class="text-blue-700 font-bold">這才是實務上所稱的「死亡保險金免稅額」。</span></li>
+                </ul>
+
+                <div class="mt-6 overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-base">
+                        <thead>
+                            <tr class="bg-slate-800 text-white">
+                                <th class="p-3 rounded-tl-lg">常見關係人架構（以境內人壽保險為例）</th>
+                                <th class="p-3">遺產稅</th>
+                                <th class="p-3 rounded-tr-lg">最低稅負制（95年後投保）</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-slate-50">
+                            <tr>
+                                <td class="p-3 font-medium">要保人＝被保險人（父），受益人（子）<br><span class="text-xs text-slate-500">※ 最常見傳承架構（要/受不同）</span></td>
+                                <td class="p-3 text-green-700 font-bold">原則免稅<br><span class="text-xs font-normal text-slate-600">（須留意實質課稅）</span></td>
+                                <td class="p-3 text-amber-700 font-bold">適用<br><span class="text-xs font-normal text-slate-600">（每戶全年 3,740 萬免計入）</span></td>
+                            </tr>
+                            <tr class="bg-white">
+                                <td class="p-3 font-medium">要保人（父）≠ 被保險人（母），受益人（子）<br><span class="text-xs text-slate-500">狀況 A：要保人（父）先身故</span></td>
+                                <td class="p-3 text-red-600 font-bold">課徵遺產稅<br><span class="text-xs font-normal text-slate-600">（保價金計入父之遺產）</span></td>
+                                <td class="p-3 text-slate-600">不適用<br><span class="text-xs font-normal text-slate-500">（尚未發生身故給付）</span></td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-medium">要保人（父）≠ 被保險人（母），受益人（子）<br><span class="text-xs text-slate-500">狀況 B：被保險人（母）先身故</span></td>
+                                <td class="p-3 text-green-700 font-bold">不計入母之遺產</td>
+                                <td class="p-3 text-amber-700 font-bold">適用<br><span class="text-xs font-normal text-slate-600">（要/受不同，3,740 萬免計入；實務亦須留意贈與稅爭議）</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <div class="no-print flex justify-between mt-6">
+                <button onclick="switchTab('part1')" class="px-5 py-2.5 rounded-lg bg-slate-200 text-slate-800 font-bold hover:bg-slate-300 transition">
+                    ← 上一篇：法理總整理
+                </button>
+                <button onclick="switchTab('part3')" class="px-5 py-2.5 rounded-lg bg-blue-900 text-white font-bold hover:bg-blue-800 transition">
+                    下一篇：最低稅負制計算邏輯 →
+                </button>
+            </div>
+        </article>
+
+        <!-- ========================================================= -->
+        <!-- 第三篇：最低稅負制計算邏輯 -->
+        <!-- ========================================================= -->
+        <article id="part3" class="chapter-section max-w-5xl mx-auto">
+            <header class="mb-8 border-b-2 border-slate-300 pb-5 text-center">
+                <span class="inline-block px-3 py-1 rounded-full bg-teal-800 text-white text-xs font-bold tracking-wider mb-3">PART 3 ／ 第三篇</span>
+                <h1 class="text-3xl md:text-4xl font-black text-slate-900 mb-2">最低稅負制計算邏輯解密</h1>
+                <p class="text-slate-600 text-lg md:text-xl">破解「死亡保險給付免稅額」與「基本所得額扣除額」的雙重防線</p>
+            </header>
+
+            <!-- Slide 0: 法定三大前提 -->
+            <section class="card card-teal">
+                <h2 class="text-2xl font-bold text-teal-800 mb-4 border-b pb-2">零、 先確認前提：什麼保單才要計入最低稅負制？</h2>
+                <p class="mb-4">依《所得基本稅額條例》第 12 條第 1 項第 2 款，必須<strong>同時符合</strong>以下要件，受益人受領之保險給付才會納入計算：</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                    <div class="bg-teal-50 p-4 rounded-xl border border-teal-200">
+                        <div class="font-bold text-teal-900 text-lg mb-1">1. 投保時間</div>
+                        <p class="text-slate-700 text-base"><strong>民國 95 年 1 月 1 日（含）以後</strong>所訂立之人壽保險及年金保險契約。</p>
+                    </div>
+                    <div class="bg-teal-50 p-4 rounded-xl border border-teal-200">
+                        <div class="font-bold text-teal-900 text-lg mb-1">2. 關係人架構</div>
+                        <p class="text-slate-700 text-base"><strong>「要保人」與「受益人」非屬同一人</strong>（若要保人＝受益人，不計入最低稅負）。</p>
+                    </div>
+                    <div class="bg-teal-50 p-4 rounded-xl border border-teal-200">
+                        <div class="font-bold text-teal-900 text-lg mb-1">3. 給付性質差異</div>
+                        <p class="text-slate-700 text-base">僅<strong>死亡給付</strong>享有 3,740 萬免稅額；<strong>生存／滿期／年金給付</strong>則無免稅額，須全額計入。</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 1: 兩個獨立的免稅扣除額 -->
+            <section class="card">
+                <h2 class="text-2xl font-bold text-blue-900 mb-4 border-b pb-2">一、 雙重免稅機制：它們不是同一個額度！</h2>
+                <p class="mb-4">在計算個人「最低稅負制（基本稅額）」時，針對符合條件的死亡保險給付，存在兩道截然不同的防線：</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                    <div class="bg-blue-50 p-6 rounded-xl border border-blue-200">
+                        <h3 class="text-xl font-bold text-blue-800 mb-3">第一道防線：死亡保險給付免計入額度</h3>
+                        <p class="font-bold mb-2 text-slate-800 text-xl">額度：3,740 萬（113～115 年度現行標準）</p>
+                        <p class="text-base"><strong>計算單位：</strong>以<strong>「每一申報戶全年合計數」</strong>計算（非以每張保單或個人分開計算）。</p>
+                        <p class="mt-2 text-slate-600 text-base">僅針對「要／受不同」之人壽及年金險<strong>死亡給付</strong>。同一申報戶全年合計超過 3,740 萬元的餘額，才會計入基本所得額。</p>
+                    </div>
+                    
+                    <div class="bg-amber-50 p-6 rounded-xl border border-amber-200">
+                        <h3 class="text-xl font-bold text-amber-800 mb-3">第二道防線：基本所得額綜合扣除額</h3>
+                        <p class="font-bold mb-2 text-slate-800 text-xl">額度：750 萬（113～115 年度現行標準）</p>
+                        <p class="text-base"><strong>適用範圍：</strong>涵蓋<strong>綜合所得淨額</strong>及所有應計入基本所得額的項目。</p>
+                        <p class="mt-2 text-slate-600 text-base">這 750 萬是用在「全戶基本所得額總結算」時扣除，並非專屬於保險金，會與薪資、海外所得等項目共用額度。</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 2: 實務計算公式拆解 -->
+            <section class="card">
+                <h2 class="text-2xl font-bold text-blue-900 mb-4 border-b pb-2">二、 實務完整計算四步驟</h2>
+                
+                <p class="mb-4">特定保險死亡給付必須<strong>先扣完 3,740 萬</strong>，將超過的餘額併入當年度的<strong>綜合所得淨額</strong>及其他應計項目，最後才扣除 750 萬並與一般所得稅額比較：</p>
+
+                <div class="math-box space-y-3">
+                    <p><strong>步驟 1（篩選特定保險給付）：</strong><br>
+                    應計入之特定保險給付 ＝（全年全戶死亡給付總額 － <span class="text-blue-700 font-bold">3,740 萬</span>，最低為 0）＋ 非死亡給付全額</p>
+                    
+                    <p><strong>步驟 2（加總計算基本所得額）：</strong><br>
+                    基本所得額 ＝ <span class="text-red-700 font-bold">綜合所得淨額</span> ＋ 選擇分開計稅之股利及盈餘 ＋ 應計入之特定保險給付 ＋ 海外所得（全戶滿 100 萬全數計入）＋ 未上市櫃股票及私募基金受益憑證交易所得 ＋ 非現金捐贈扣除額</p>
+                    
+                    <p><strong>步驟 3（計算基本稅額）：</strong><br>
+                    基本稅額 ＝（基本所得額 － <span class="text-amber-700 font-bold">750 萬</span>）× 20%</p>
+
+                    <p><strong>步驟 4（與一般所得稅額比較，取其高者）：</strong><br>
+                    • 若 <strong>基本稅額 ≤ 一般所得稅額</strong> → <span class="text-green-700 font-bold">免補繳最低稅負</span>（照原綜所稅繳納即可）<br>
+                    • 若 <strong>基本稅額 ＞ 一般所得稅額</strong> → 僅須補繳兩者<strong>差額</strong>（基本稅額 － 一般所得稅額，若有海外已納稅額得依法扣抵）</p>
+                </div>
+
+                <div class="highlight-box-amber mt-6">
+                    <p class="font-bold text-slate-800 text-xl mb-2">💡 CFP 實戰盲點破解：4,490 萬真的是絕對免稅天花板嗎？</p>
+                    <p class="text-slate-700 text-base">市場常說「3,740 萬 ＋ 750 萬 ＝ <span class="text-red-600 font-bold">4,490 萬元</span>免稅」，這其實有一個嚴格前提：<strong>受益人該申報戶當年度的「綜合所得淨額」為 0，且無其他海外所得或應計項目</strong>！<br>
+                    若受益人本身為高薪族群（例如綜合所得淨額已達 500 萬元），這 500 萬元就會先占用 750 萬的扣除額，實際剩餘可給保險金緩衝的額度就只剩 250 萬元（即總免稅空間降為 3,990 萬元，且仍須與一般所得稅額比較）。規劃時務必將受益人的年所得結構納入試算！</p>
+                </div>
+            </section>
+
+            <div class="no-print flex justify-between mt-6">
+                <button onclick="switchTab('part2')" class="px-5 py-2.5 rounded-lg bg-slate-200 text-slate-800 font-bold hover:bg-slate-300 transition">
+                    ← 上一篇：遺產稅 vs 最低稅負
+                </button>
+                <button onclick="switchTab('part4')" class="px-5 py-2.5 rounded-lg bg-blue-900 text-white font-bold hover:bg-blue-800 transition">
+                    下一篇：年金保險實務解析 →
+                </button>
+            </div>
+        </article>
+
+        <!-- ========================================================= -->
+        <!-- 第四篇：年金保險實務解析 -->
+        <!-- ========================================================= -->
+        <article id="part4" class="chapter-section max-w-5xl mx-auto">
+            <header class="mb-8 border-b-2 border-slate-300 pb-5 text-center">
+                <span class="inline-block px-3 py-1 rounded-full bg-orange-700 text-white text-xs font-bold tracking-wider mb-3">PART 4 ／ 第四篇</span>
+                <h1 class="text-3xl md:text-4xl font-black text-blue-900 mb-2">年金保險實務解析</h1>
+                <p class="text-slate-600 text-lg md:text-xl">回歸法條文義：累積期間 vs. 給付期間之民事分配與稅務認定</p>
+            </header>
+
+            <!-- Slide 1: Core Concept -->
+            <section class="card">
+                <h2 class="text-2xl font-bold text-blue-900 mb-4 flex items-center">
+                    <span class="text-3xl mr-2">💡</span> 核心觀念：兩大維度缺一不可
+                </h2>
+                <p class="text-lg leading-relaxed mb-4">
+                    探討年金保險身故後是否列入遺產，必須先區分<strong>「處於累積期間還是給付期間」</strong>，再切開<strong>「民事分配」與「稅務認定」</strong>，切勿誤信「只要填寫受益人就一定不列入遺產」的網路迷思。
+                </p>
+                <div class="grid md:grid-cols-2 gap-6 mt-6">
+                    <div class="bg-blue-50 p-6 rounded-xl border border-blue-200">
+                        <h3 class="text-xl font-bold text-blue-800 mb-2">⚖️ 民事認定（是否列入遺產分配）</h3>
+                        <p class="text-gray-700 text-base">依《保險法》第 135 條之 3 第 2 項文義，唯有進入<strong>「年金給付期間」</strong>且契約載有死亡後繼續<strong>「給付年金」</strong>予指定受益人時，始準用第 112 條而不作為遺產。若在<strong>「累積期間」</strong>身故返還保價金，<strong>皆須列入遺產</strong>。</p>
+                    </div>
+                    <div class="bg-red-50 p-6 rounded-xl border border-red-200">
+                        <h3 class="text-xl font-bold text-red-800 mb-2">💰 稅務認定（是否課徵遺產稅）</h3>
+                        <p class="text-gray-700 text-base">《遺產及贈與稅法》第 16 條第 9 款僅明文免除「人壽保險金額」。年金保險不論是在累積期間返還保價金，或進入保證期間給付未支領年金餘額，<strong>依法均無人壽保險之免稅保護</strong>，實務上皆面臨<strong>併入遺產總額課稅</strong>之結果。</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 2: Legal Basis -->
+            <section class="card card-green">
+                <h2 class="text-2xl font-bold text-green-800 mb-4 flex items-center">
+                    <span class="text-3xl mr-2">📖</span> 關鍵法源依據（逐字檢視現行條文）
+                </h2>
+                <p class="text-lg mb-4">精準閱讀《保險法》第 135 條之 3 的文字，即可看出「累積期間」與「給付期間」的法理界線：</p>
+                
+                <div class="law-quote">
+                    <h4 class="font-bold text-lg text-gray-800 mb-2">《保險法》第 135 條之 3（年金保險受益人及準用規定）</h4>
+                    <p class="text-gray-700 leading-relaxed text-base">
+                        「受益人於被保險人生存期間為被保險人本人。<br>
+                        <span class="font-bold text-blue-700">保險契約載有於被保險人死亡後<u class="decoration-red-500 decoration-2 underline-offset-4">給付年金</u>者，其受益人準用第一百十條至第一百十三條規定。</span>」
+                    </p>
+                    <p class="text-sm text-red-700 font-bold mt-2">▲ 法條關鍵字：本項準用第 112 條之前提，明文限定為死亡後「給付年金」，而非契約終止「返還保單價值準備金」。</p>
+                </div>
+
+                <div class="law-quote">
+                    <h4 class="font-bold text-lg text-gray-800 mb-2">《保險法》第 112 條（指定受益人之效力）</h4>
+                    <p class="text-gray-700 leading-relaxed text-base">
+                        「<span class="font-bold text-blue-700">保險金額約定於被保險人死亡時給付於其所指定之受益人者，其金額不得作為被保險人之遺產。</span>」
+                    </p>
+                </div>
+                
+                <div class="law-quote">
+                    <h4 class="font-bold text-lg text-gray-800 mb-2">《保險法》第 113 條（未指定受益人之效力）</h4>
+                    <p class="text-gray-700 leading-relaxed text-base">
+                        「<span class="font-bold text-red-600">死亡保險契約未指定受益人者，其保險金額作為被保險人遺產。</span>」
+                    </p>
+                </div>
+
+                <div class="law-quote" style="border-left-color: #64748b;">
+                    <h4 class="font-bold text-lg text-gray-800 mb-2">補充：《利率變動型年金保險單示範條款》第 11 條（年金給付開始日前身故）</h4>
+                    <p class="text-gray-600 leading-relaxed text-base">
+                        「被保險人之身故若發生於<strong>年金給付開始日前</strong>者，本公司將<strong>返還年金保單價值準備金</strong>，本契約即行終止。」（並由要保人／應得之人檢具文件申請返還。）
+                    </p>
+                </div>
+            </section>
+
+            <!-- Slide 3: Real-world Scenarios (Accumulation vs Payout) -->
+            <section class="card card-orange">
+                <h2 class="text-2xl font-bold text-orange-800 mb-4 flex items-center">
+                    <span class="text-3xl mr-2">🔍</span> 實務關鍵分界：累積期間 vs. 給付期間
+                </h2>
+                <p class="mb-4 text-gray-700 text-base">依據《保險法》第 135 條之 3 與年金保險示範條款，兩階段的法律效果截然不同：</p>
+                
+                <div class="space-y-4">
+                    <div class="p-5 border-l-4 border-red-600 bg-red-50 rounded-r-lg">
+                        <h3 class="font-bold text-lg text-red-800">階段一：累積期間身故（年金給付開始日前）</h3>
+                        <p class="mt-2 text-gray-700 text-base">
+                            <strong>法律性質：</strong>年金給付尚未開始，契約依條款即行終止，保險公司係<strong>「返還保單價值準備金（或保單帳戶價值）」</strong>，並非「死亡後給付年金」。<br>
+                            <strong>民事結果：</strong><span class="font-bold text-red-700">皆須列入遺產</span>（無《保險法》第 135 條之 3 第 2 項準用第 112 條之適用，須參與遺產分配並計入特留分）。<br>
+                            <strong>稅務結果：</strong><span class="font-bold text-red-700">皆須計入遺產總額課徵遺產稅</span>（非屬人壽保險死亡給付，屬被繼承人遺留之財產價值權利）。
+                        </p>
+                    </div>
+                    
+                    <div class="p-5 border-l-4 border-green-600 bg-green-50 rounded-r-lg">
+                        <h3 class="font-bold text-lg text-green-800">階段二：給付期間身故（年金給付開始日後，保證期間／保證金額內）</h3>
+                        <p class="mt-2 text-gray-700 text-base">
+                            <strong>法律性質：</strong>已開始領取年金，契約載有於被保險人死亡後，由指定受益人繼續受領未支領之<strong>年金餘額</strong>（或貼現一次領取）。<br>
+                            <strong>民事結果：</strong><span class="font-bold text-green-700">原則不列入遺產分配</span>。符合第 135 條之 3 第 2 項文義，準用第 112 條成為受益人固有財產，原則不計入特留分且不用於清償被保險人生前債務。<br>
+                            <strong>稅務結果：</strong>因《遺贈稅法》第 16 條第 9 款未涵蓋年金保險，實務上仍應併入遺產總額課稅（若符合特定架構且未計入遺產者，亦須檢視最低稅負制）。
+                        </p>
+                    </div>
+
+                    <div class="p-5 border-l-4 border-amber-500 bg-amber-50 rounded-r-lg">
+                        <h3 class="font-bold text-lg text-amber-800">特殊架構：要保人 ≠ 被保險人，且要保人先身故</h3>
+                        <p class="mt-2 text-gray-700 text-base">
+                            不論處於何階段，若要保人與被保險人不同人而<strong>要保人先身故</strong>，該保單之保單價值準備金／財產權利屬要保人生前財產，依《遺贈稅法》第 1 條、第 4 條第 1 項及第 14 條，<strong>民事與稅務上皆須列入要保人遺產</strong>。
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 4: Court Logic (Only for Payout Period) -->
+            <section class="card card-purple">
+                <h2 class="text-2xl font-bold text-purple-800 mb-4 flex items-center">
+                    <span class="text-3xl mr-2">🏛️</span> 民事隔離效果的適用前提（限給付期間之保證年金餘額）
+                </h2>
+                <p class="text-base text-gray-600 mb-4">唯有在<strong>已進入年金給付期、具備保證期間／保證金額，且明確指定受益人</strong>的前提下，始具備以下民事效力：</p>
+                <ul class="space-y-5 mt-4">
+                    <li class="flex items-start">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center text-purple-700 font-bold mr-4 mt-1">1</div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800">受益人固有財產</h3>
+                            <p class="text-gray-600 mt-1 text-base">依《保險法》第 135 條之 3 第 2 項準用第 112 條，未支領之保證年金餘額直接歸屬指定受益人，不進入被繼承人遺產池。</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center text-purple-700 font-bold mr-4 mt-1">2</div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800">原則不納入特留分計算</h3>
+                            <p class="text-gray-600 mt-1 text-base">既依法不得作為被保險人之遺產，其他繼承人原則上無法主張侵害特留分或要求均分。</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center text-purple-700 font-bold mr-4 mt-1">3</div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800">身故後不用於清償被保險人生前債務</h3>
+                            <p class="text-gray-600 mt-1 text-base">身故後之指定受益人年金給付屬受益人個人財產，被保險人之債權人原則上無法扣押。<br>
+                            <span class="text-sm text-amber-700 font-medium">※ CFP 風險提示：此僅為「身故後」效果；「要保人生前」之保單價值準備金／解約金，仍面臨債權人聲請強制執行的風險。</span></p>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Slide 5: Talk Track -->
+            <section class="card bg-blue-900 text-white" style="border-top: none; background-color: #1e3a8a;">
+                <h2 class="text-2xl font-bold mb-6 flex items-center">
+                    <span class="text-3xl mr-2">💬</span> CFP 實務建議與溝通重點
+                </h2>
+                
+                <div class="bg-white/10 p-5 rounded-xl mb-4">
+                    <h3 class="text-xl font-bold text-blue-200 mb-2">✅ 年金險的正確定位：退休現金流，而非傳承主力</h3>
+                    <p class="text-base md:text-lg leading-relaxed">
+                        「年金險的核心功能是解決活太久的退休現金流。若在<strong>累積期間</strong>身故，返還的保單價值準備金在民事與稅務上<strong>皆須列入遺產</strong>；唯有已進入<strong>給付期間</strong>且設有保證期間／保證金額，並明確指定受益人的未支領年金餘額，才在民事上享有不列入遺產分配的保護。」
+                    </p>
+                </div>
+                
+                <div class="bg-white/10 p-5 rounded-xl mb-4">
+                    <h3 class="text-xl font-bold text-red-300 mb-2">⚠️ 遺產稅與定向傳承規劃：須回歸人壽保險</h3>
+                    <p class="text-base md:text-lg leading-relaxed">
+                        「若您的目標是『資產定向傳承』同時兼顧『合法不計入遺產總額』，就必須運用《保險法》第 112 條與《遺產及贈與稅法》第 16 條第 9 款雙重保護的<strong>境內人壽保險</strong>。相較之下，健康險無死亡給付免稅法源、意外險僅保障意外事故、年金險累積期返還保價金必入遺產；唯有具備保障槓桿的人壽保險，才是資產傳承的核心工具。」
+                    </p>
+                </div>
+
+                <div class="text-center mt-8 pt-4 border-t border-white/20">
+                    <p class="text-xl font-bold text-yellow-300">
+                        核心結論：年金險「累積期身故返還保價金」民事與稅務皆入遺產；僅「給付期保證年金餘額」具民事隔離效果，且均無法取代人壽保險之遺產稅免稅功能。
+                    </p>
+                </div>
+            </section>
+
+            <div class="no-print flex justify-between mt-6">
+                <button onclick="switchTab('part3')" class="px-5 py-2.5 rounded-lg bg-slate-200 text-slate-800 font-bold hover:bg-slate-300 transition">
+                    ← 上一篇：最低稅負制計算邏輯
+                </button>
+                <button onclick="switchTab('overview')" class="px-5 py-2.5 rounded-lg bg-slate-800 text-white font-bold hover:bg-slate-700 transition">
+                    回到總覽首頁 ↺
+                </button>
+            </div>
+        </article>
+
+    </main>
+
+    <script>
+        function switchTab(target) {
+            if (document.body.classList.contains('projection-mode') && target !== 'overview') {
+                document.body.classList.remove('projection-mode');
+            }
+            const sections = document.querySelectorAll('.chapter-section');
+            const buttons = document.querySelectorAll('.tab-btn');
+
+            buttons.forEach(btn => btn.classList.remove('active'));
+            const activeBtn = document.getElementById('btn-' + target);
+            if (activeBtn) activeBtn.classList.add('active');
+
+            if (target === 'all') {
+                sections.forEach(sec => sec.classList.add('active'));
+            } else {
+                sections.forEach(sec => {
+                    if (sec.id === target) {
+                        sec.classList.add('active');
+                    } else {
+                        sec.classList.remove('active');
+                    }
+                });
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleProjectionMode() {
+            // Ensure we are on overview tab
+            switchTab('overview');
+            const isProj = document.body.classList.toggle('projection-mode');
+            if (isProj) {
+                if (document.documentElement.requestFullscreen) {
+                    document.documentElement.requestFullscreen().catch(() => {});
+                }
+            } else {
+                if (document.fullscreenElement && document.exitFullscreen) {
+                    document.exitFullscreen().catch(() => {});
+                }
+            }
+        }
+
+        document.addEventListener('fullscreenchange', () => {
+            if (!document.fullscreenElement && document.body.classList.contains('projection-mode')) {
+                document.body.classList.remove('projection-mode');
+            }
+        });
+
+        const personSvg = (colorClass) => `
+            <svg class="w-8 h-8 ${colorClass}" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+                <circle cx="32" cy="18" r="11"/>
+                <path d="M12 54c0-11.046 8.954-20 20-20s20 8.954 20 20v2H12v-2z"/>
+            </svg>
+        `;
+
+        const modes = {
+            households: {
+                badge: "3 個獨立申報戶",
+                block2People: `
+                    <div class="grid grid-cols-3 gap-2">
+                        ${['受益人 A', '受益人 B', '受益人 C'].map((name, idx) => `
+                            <div class="flex flex-col items-center bg-white rounded-xl p-2 border-2 border-cyan-400 shadow-sm text-center">
+                                <div class="w-11 h-11 rounded-full bg-cyan-50 flex items-center justify-center mb-1">
+                                    ${personSvg('text-cyan-700')}
+                                </div>
+                                <div class="text-xs md:text-sm font-black text-slate-900">${name}</div>
+                                <span class="text-[11px] font-bold text-cyan-800 bg-cyan-100 px-1.5 py-0.5 rounded mt-0.5">指定受益人</span>
+                                <span class="text-[11px] font-bold text-amber-700 mt-0.5">獨立戶 ${idx + 1}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="mt-2 text-center text-xs md:text-sm font-bold text-cyan-900 bg-white/90 rounded-lg py-1.5 px-2 border border-cyan-200">
+                        三人皆獲指定 → 依比例各自領取固有財產
+                    </div>
+                `,
+                block2Text: `
+                    <ul class="space-y-1">
+                        <li>• <strong>固有財產：</strong>三位受益人依比例直接受領，不進入遺產分割。</li>
+                        <li>• <strong>債務與特留分：</strong>原則不計入特留分，亦無須清償生前債務。</li>
+                        <li>• <strong>配置優勢：</strong>兼顧家族和諧分配與稅務申報戶分散。</li>
+                    </ul>
+                `,
+                block3Visual: `
+                    <div class="bg-white rounded-xl p-3 border-2 border-amber-300 shadow-sm">
+                        <div class="text-xs md:text-sm font-black text-amber-900 text-center mb-2">分散至 3 個獨立申報戶（各享門檻）</div>
+                        <div class="grid grid-cols-3 gap-1.5 text-center">
+                            ${['申報戶 A', '申報戶 B', '申報戶 C'].map(h => `
+                                <div class="bg-amber-50 border border-amber-200 rounded-lg p-1.5">
+                                    <div class="text-[11px] font-bold text-slate-600">${h}</div>
+                                    <div class="text-xs md:text-sm font-black text-amber-800">3,740 萬</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="mt-2.5 pt-2 border-t border-amber-200 text-center">
+                            <div class="text-xs text-slate-600 font-bold">三戶合計死亡給付免計入門檻</div>
+                            <div class="text-xl md:text-2xl font-black text-red-600 leading-tight mt-0.5">1 億 1,220 萬元</div>
+                            <div class="text-[11px] text-slate-500">（3,740 萬 × 3 獨立申報戶）</div>
+                        </div>
+                    </div>
+                `,
+                summary: `
+                    <div class="flex items-start md:items-center gap-2.5">
+                        <span class="text-2xl">🎯</span>
+                        <div class="text-sm md:text-base leading-snug">
+                            <strong class="text-amber-300">情境 A 重點（3 個獨立申報戶）：</strong>
+                            遺產稅看<strong>「身故者（1 人）」</strong>；民事由 3 位指定受益人直接取得固有財產；最低稅負按<strong>「成年獨立申報戶」</strong>計算，善用 3 戶可將死亡給付免計入門檻合法放大至 <strong>1 億 1,220 萬元</strong>。
+                        </div>
+                    </div>
+                `
+            },
+            isolation: {
+                badge: "1 受益人 vs 2 繼承人",
+                block2People: `
+                    <div class="grid grid-cols-3 gap-2 items-stretch">
+                        <div class="flex flex-col items-center justify-between bg-white rounded-xl p-2 border-2 border-emerald-500 shadow-md text-center">
+                            <span class="text-[10px] font-black bg-emerald-600 text-white px-1.5 py-0.5 rounded-full mb-1">獨得保險金</span>
+                            <div class="w-11 h-11 rounded-full bg-emerald-50 flex items-center justify-center mb-1">
+                                ${personSvg('text-emerald-700')}
+                            </div>
+                            <div class="text-xs md:text-sm font-black text-emerald-900">指定受益人</div>
+                            <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded mt-0.5">專屬固有財產</span>
+                        </div>
+                        ${['其他繼承人 1', '其他繼承人 2'].map(name => `
+                            <div class="flex flex-col items-center justify-between bg-slate-100/90 rounded-xl p-2 border-2 border-dashed border-slate-300 text-center opacity-90">
+                                <span class="text-[10px] font-bold bg-slate-500 text-white px-1.5 py-0.5 rounded-full mb-1">🔒 隔離</span>
+                                <div class="w-11 h-11 rounded-full bg-slate-200 flex items-center justify-center mb-1">
+                                    ${personSvg('text-slate-500')}
+                                </div>
+                                <div class="text-xs md:text-sm font-bold text-slate-700">${name}</div>
+                                <span class="text-[11px] font-bold text-rose-700 bg-rose-50 px-1.5 py-0.5 rounded mt-0.5">無權爭產</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="mt-2 text-center text-xs md:text-sm font-bold text-emerald-900 bg-white/90 rounded-lg py-1.5 px-2 border border-emerald-200">
+                        《保險法》§112 防火牆 → 其他繼承人無權要求均分
+                    </div>
+                `,
+                block2Text: `
+                    <ul class="space-y-1">
+                        <li>• <strong>定向傳承：</strong>僅指定特定 1 人為受益人，保險金 100% 歸其專屬所有。</li>
+                        <li>• <strong>防堵爭產：</strong>其餘 2 位繼承人原則上<strong>無法主張特留分</strong>或平分。</li>
+                        <li>• <strong>留意例外：</strong>年金險「累積期」返還保價金不適用 §112，仍入遺產。</li>
+                    </ul>
+                `,
+                block3Visual: `
+                    <div class="bg-white rounded-xl p-3 border-2 border-amber-400 shadow-sm">
+                        <div class="text-xs md:text-sm font-black text-amber-900 text-center mb-2">理賠金集中於「單一申報戶」</div>
+                        <div class="bg-amber-50 border border-amber-300 rounded-lg p-2.5 text-center">
+                            <div class="text-xs font-bold text-slate-700">僅指定受益人 1 戶申報</div>
+                            <div class="text-xl md:text-2xl font-black text-amber-800 leading-tight mt-0.5">3,740 萬元</div>
+                            <div class="text-[11px] font-bold text-slate-500">（單一申報戶全年免計入門檻）</div>
+                        </div>
+                        <div class="mt-2 bg-rose-50 border border-rose-200 rounded-lg p-2 text-xs text-rose-800 leading-snug">
+                            <strong>⚠️ 稅務提醒：</strong>集中給 1 人雖強化民事隔離，但若理賠金遠超 3,740 萬，須留意超額觸發最低稅負制（20%）。
+                        </div>
+                    </div>
+                `,
+                summary: `
+                    <div class="flex items-start md:items-center gap-2.5">
+                        <span class="text-2xl">🛡️</span>
+                        <div class="text-sm md:text-base leading-snug">
+                            <strong class="text-emerald-300">情境 B 重點（1 指定受益人 vs 2 其他繼承人）：</strong>
+                            民事上可發揮最強<strong>「定向傳承與防堵特留分爭產」</strong>效果；但稅務上因集中於單一申報戶，最低稅負免計入門檻僅 <strong>3,740 萬元</strong>，大額規劃須同步評估保額配置。
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        function setMode(modeKey) {
+            const data = modes[modeKey];
+            if (!data) return;
+
+            document.getElementById('btn-mode-households').classList.toggle('active', modeKey === 'households');
+            document.getElementById('btn-mode-isolation').classList.toggle('active', modeKey === 'isolation');
+
+            document.getElementById('block2-badge').textContent = data.badge;
+
+            const p2 = document.getElementById('block2-people');
+            const t2 = document.getElementById('block2-text');
+            const v3 = document.getElementById('block3-visual');
+            const bs = document.getElementById('bottom-summary');
+
+            [p2, t2, v3, bs].forEach(el => {
+                el.classList.remove('fade-panel');
+                void el.offsetWidth;
+                el.classList.add('fade-panel');
+            });
+
+            p2.innerHTML = data.block2People;
+            t2.innerHTML = data.block2Text;
+            v3.innerHTML = data.block3Visual;
+            bs.innerHTML = data.summary;
+        }
+
+        // Default mode: 3 independent tax filing households
+        setMode('households');
+    </script>
+</body>
+</html>
