@@ -171,6 +171,40 @@
             background-color: #f59e0b;
             color: #0f172a;
         }
+        /* Clickable Statute Pill */
+        .law-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.16s ease;
+            border: 1px solid currentColor;
+            background-color: rgba(255, 255, 255, 0.85);
+            vertical-align: baseline;
+        }
+        .law-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.15);
+            filter: brightness(0.95);
+        }
+        .law-btn:active {
+            transform: translateY(0);
+        }
+        /* Law Modal Animation */
+        #law-modal {
+            display: none;
+        }
+        #law-modal.open {
+            display: flex;
+            animation: modalFade 0.18s ease-out;
+        }
+        @keyframes modalFade {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
 
         /* Print friendly: show all chapters */
         @media print {
@@ -295,11 +329,15 @@
                                 <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-rose-600 text-white text-xs font-black shrink-0">1</span>
                                 <h2 class="text-base md:text-lg font-black text-rose-900">法理一：遺產稅</h2>
                             </div>
-                            <div class="text-xs font-bold text-rose-700 mb-1.5">《遺贈稅法》§16-9 ／ 《納保法》§7</div>
+                            <div class="flex flex-wrap items-center gap-1.5 text-xs mb-2">
+                                <button type="button" onclick="openLawModal('estate_16_9')" class="law-btn text-rose-700 hover:bg-rose-50" title="點選查看完整法條">📖 《遺贈稅法》§16-9</button>
+                                <button type="button" onclick="openLawModal('taxpayer_7')" class="law-btn text-rose-700 hover:bg-rose-50" title="點選查看完整法條">📖 《納保法》§7</button>
+                                <button type="button" onclick="openLawModal('ruling_10200009960')" class="law-btn text-rose-700 hover:bg-rose-50" title="點選查看不重複課稅函釋">📖 財政部 102 年函釋</button>
+                            </div>
                             <ul class="text-sm text-slate-700 space-y-1 leading-snug">
                                 <li>• <strong>免稅要件：</strong>境內人壽保險指定受益人，原則不計入遺產總額。</li>
                                 <li>• <strong>課稅地雷：</strong>實質課稅（高齡／重病／躉繳）、未指定受益人、要／被不同且要保人先身故、年金累積期返還保價金。</li>
-                                <li>• <strong>不重複原則：</strong>已併入遺產課稅者，不再課徵最低稅負。</li>
+                                <li>• <strong>不重複原則：</strong>已併入遺產課稅者，<button type="button" onclick="openLawModal('ruling_10200009960')" class="font-bold text-rose-800 underline decoration-dotted hover:text-rose-600 cursor-pointer">不再課徵最低稅負</button>。</li>
                             </ul>
                         </div>
                     </div>
@@ -340,7 +378,10 @@
                                 <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-cyan-700 text-white text-xs font-black shrink-0">2</span>
                                 <h2 class="text-base md:text-lg font-black text-cyan-900">法理二：民事分配</h2>
                             </div>
-                            <div class="text-xs font-bold text-cyan-700 mb-1.5">《保險法》§112 ／ 《民法》繼承編</div>
+                            <div class="flex flex-wrap items-center gap-1.5 text-xs mb-2">
+                                <button type="button" onclick="openLawModal('insurance_112')" class="law-btn text-cyan-800 hover:bg-cyan-50" title="點選查看完整法條">📖 《保險法》§112</button>
+                                <button type="button" onclick="openLawModal('civil_inheritance')" class="law-btn text-cyan-800 hover:bg-cyan-50" title="點選查看完整法條">📖 《民法》繼承編</button>
+                            </div>
                             <div id="block2-text" class="text-sm text-slate-700 space-y-1 leading-snug fade-panel"></div>
                         </div>
                     </div>
@@ -381,7 +422,10 @@
                                 <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-amber-600 text-white text-xs font-black shrink-0">3</span>
                                 <h2 class="text-base md:text-lg font-black text-amber-900">法理三：最低稅負制</h2>
                             </div>
-                            <div class="text-xs font-bold text-amber-700 mb-1.5">《所得基本稅額條例》§12、§13</div>
+                            <div class="flex flex-wrap items-center gap-1.5 text-xs mb-2">
+                                <button type="button" onclick="openLawModal('amt_12')" class="law-btn text-amber-800 hover:bg-amber-50" title="點選查看完整法條">📖 《所得基本稅額條例》§12</button>
+                                <button type="button" onclick="openLawModal('amt_13')" class="law-btn text-amber-800 hover:bg-amber-50" title="點選查看完整法條">📖 §13</button>
+                            </div>
                             <ul class="text-sm text-slate-700 space-y-1 leading-snug">
                                 <li>• <strong>啟動要件：</strong>95 年後投保且<strong>要保人 ≠ 受益人</strong>之人壽／年金險給付。</li>
                                 <li>• <strong>死亡給付門檻：</strong>按<strong>「每一申報戶」</strong>全年合計 <strong>3,740 萬</strong>以下免計入（113～115 年度）。</li>
@@ -932,6 +976,31 @@
         </button>
     </div>
 
+    <!-- Law Full Text Modal Overlay (No Page Navigation) -->
+    <div id="law-modal" class="no-print fixed inset-0 z-[100] bg-slate-900/65 backdrop-blur-sm items-center justify-center p-4" onclick="handleModalBackdrop(event)" role="dialog" aria-modal="true" aria-labelledby="law-modal-title">
+        <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl overflow-hidden border border-slate-200 flex flex-col max-h-[86vh]">
+            <!-- Modal Header -->
+            <div id="law-modal-header" class="px-5 py-4 flex items-center justify-between gap-3 text-white bg-slate-900 shrink-0">
+                <div>
+                    <div id="law-modal-category" class="text-xs font-bold opacity-90 tracking-wider">法條原文檢視</div>
+                    <h3 id="law-modal-title" class="text-xl md:text-2xl font-black leading-snug mt-0.5"></h3>
+                </div>
+                <button type="button" onclick="closeLawModal()" class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white text-xl font-bold shrink-0 cursor-pointer" aria-label="關閉法條視窗">
+                    ✕
+                </button>
+            </div>
+            <!-- Modal Body (Scrollable) -->
+            <div id="law-modal-body" class="p-5 md:p-6 overflow-y-auto text-slate-800 space-y-4 text-base md:text-lg leading-relaxed"></div>
+            <!-- Modal Footer -->
+            <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3 shrink-0">
+                <span class="text-xs text-slate-500">資料基準：全國法規資料庫現行條文（點擊空白處或按 ESC 關閉）</span>
+                <button type="button" onclick="closeLawModal()" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-bold hover:bg-slate-800 cursor-pointer">
+                    關閉視窗
+                </button>
+            </div>
+        </div>
+    </div>
+
     <script>
         const tabOrder = ['overview', 'part1', 'part2', 'part3', 'part4'];
         let currentTab = 'overview';
@@ -977,13 +1046,186 @@
             }
         }
 
-        // Keyboard Left/Right arrow navigation & Esc exit in projection mode
+        // Law Full-Text Database (Exact Current Statutory Wording)
+        const lawDatabase = {
+            estate_16_9: {
+                category: "法理一：遺產稅免稅法源",
+                title: "《遺產及贈與稅法》第 16 條第 9 款",
+                headerBg: "bg-rose-800",
+                body: `
+                    <div class="bg-rose-50/70 border-l-4 border-rose-600 p-4 rounded-r-xl">
+                        <p class="font-bold text-rose-900 mb-2">第 16 條（不計入遺產總額之財產）</p>
+                        <p class="text-slate-800">左列各款不計入遺產總額：</p>
+                        <p class="mt-2 font-bold text-slate-900">九、約定於被繼承人死亡時，給付其所指定受益人之人壽保險金額、軍、公教人員、勞工或農民保險之保險金額及互助金。</p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl text-sm md:text-base text-slate-700">
+                        <strong class="text-slate-900">💡 CFP 實務對照重點：</strong>
+                        <ul class="list-disc pl-5 mt-1.5 space-y-1">
+                            <li>條文明文列舉為<strong>「人壽保險金額」</strong>，且實務上僅限經主管機關核准之<strong>境內</strong>人壽保險（境外保單不適用）。</li>
+                            <li>若未指定受益人、要保人≠被保險人且要保人先身故、或年金險於累積期間身故返還保單價值準備金，均不適用本款免稅。</li>
+                        </ul>
+                    </div>
+                `
+            },
+            ruling_10200009960: {
+                category: "法理一：不重複課稅原則（財政部官方函釋）",
+                title: "財政部 102 年 4 月 1 日台財稅字第 10200009960 號函",
+                headerBg: "bg-rose-800",
+                body: `
+                    <div class="bg-rose-50/70 border-l-4 border-rose-600 p-4 rounded-r-xl">
+                        <p class="font-bold text-rose-900 mb-2">函釋要旨（已併入遺產課稅者，免再計入基本所得額）</p>
+                        <p class="font-bold text-slate-900 text-base md:text-lg leading-relaxed">「受益人與要保人非屬同一人之人壽保險給付，既經稽徵機關依實質課稅原則認定係屬遺產，尚無遺產及贈與稅法第 16 條第 9 款規定之適用，而應計入被繼承人遺產課徵遺產稅，自無適用所得基本稅額條例第 12 條第 1 項第 2 款規定問題。」</p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl text-sm md:text-base text-slate-700 space-y-2">
+                        <p class="font-bold text-slate-900">💡 CFP 實務操作與時間差提醒：</p>
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li><strong>「免繳遺產稅」≠「未併入遺產」：</strong>只要該筆保險金依法核定併入遺產總額（即使扣完遺產免稅額 1,333 萬與扣除額後，實際應納遺產稅為 0 元），仍屬已計入遺產之財產，<strong>不再計入</strong>受益人之最低稅負制。</li>
+                            <li><strong>先繳最低稅負、後被補課遺產稅：</strong>若受益人先於隔年 5 月繳納最低稅負，事後國稅局才依實質課稅核定補課遺產稅，可持<strong>遺產稅核定通知書</strong>申請更正綜所稅，退還先前溢繳之最低稅負稅款。</li>
+                        </ul>
+                    </div>
+                `
+            },
+            taxpayer_7: {
+                category: "法理一：遺產稅實質課稅查核法源",
+                title: "《納稅者權利保護法》第 7 條",
+                headerBg: "bg-rose-800",
+                body: `
+                    <div class="bg-rose-50/70 border-l-4 border-rose-600 p-4 rounded-r-xl space-y-2.5 text-sm md:text-base">
+                        <p><strong>第 1 項：</strong>涉及租稅事項之法律，其解釋應本於租稅法律主義之精神，依各該法律之立法目的，衡酌經濟上之意義及實質課稅之公平原則為之。</p>
+                        <p><strong>第 2 項：</strong>稅捐稽徵機關認定課徵租稅之構成要件事實時，應以實質經濟事實關係及其所生實質經濟利益之歸屬與享有為依據。</p>
+                        <p class="bg-white/90 p-3 rounded-lg border border-rose-200"><strong class="text-rose-900">第 3 項（租稅規避定義與效果）：</strong>納稅者基於獲得租稅利益，違背稅法之立法目的，濫用法律形式，以非常規交易規避租稅構成要件之該當，以達成與交易常規相當之經濟效果，為租稅規避。稅捐稽徵機關仍根據與實質上經濟利益相當之法律形式，成立租稅上請求權，並加徵滯納金及利息。</p>
+                        <p><strong>第 4 項：</strong>前項租稅規避及第二項課徵租稅構成要件事實之認定，稅捐稽徵機關就其事實有舉證之責任。</p>
+                        <p><strong>第 5 項：</strong>納稅者依本法及稅法規定所負之協力義務，不因前項規定而免除。</p>
+                        <p><strong>第 6 項：</strong>稅捐稽徵機關查明納稅者及交易之相對人或關係人有第三項之情事者，為正確計算應納稅額，得按交易常規或依查得資料依各稅法規定予以調整。</p>
+                        <p><strong>第 7 項：</strong>第三項之滯納金，按應補繳稅款百分之十五計算；並自該應補繳稅款原應繳納期限屆滿之次日起，至填發補繳稅款繳納通知書之日止，按補繳稅款，依各年度一月一日郵政儲金一年期定期儲金固定利率，按日加計利息，一併徵收。</p>
+                        <p><strong>第 8 項：</strong>第三項情形，主管機關不得另課予逃漏稅捐之處罰。但納稅者於申報或調查時，對重要事項隱匿或為虛偽不實陳述或提供不正確資料，致使稅捐稽徵機關短漏核定稅捐者，不在此限。</p>
+                        <p><strong>第 9 項：</strong>納稅者得在從事特定交易行為前，提供相關證明文件，向稅捐稽徵機關申請諮詢，稅捐稽徵機關應於六個月內答覆。</p>
+                    </div>
+                `
+            },
+            insurance_112: {
+                category: "法理二：民事資產隔離核心法源",
+                title: "《保險法》第 112 條（及相關準用條文）",
+                headerBg: "bg-cyan-800",
+                body: `
+                    <div class="bg-cyan-50/70 border-l-4 border-cyan-700 p-4 rounded-r-xl">
+                        <p class="font-bold text-cyan-900 mb-2">《保險法》第 112 條（人壽保險）</p>
+                        <p class="font-bold text-slate-900 text-lg">保險金額約定於被保險人死亡時給付於其所指定之受益人者，其金額不得作為被保險人之遺產。</p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl space-y-2 text-sm md:text-base text-slate-700">
+                        <p class="font-bold text-slate-900">📌 連動條文一併檢視：</p>
+                        <p>• <strong>第 113 條：</strong>死亡保險契約未指定受益人者，其保險金額作為被保險人遺產。</p>
+                        <p>• <strong>第 135 條（傷害保險）：</strong>第一百零二條至第一百零五條及第一百零七條至第一百十六條，於傷害保險準用之。（<span class="text-cyan-800 font-bold">明文準用第 112 條</span>）</p>
+                        <p>• <strong>第 135 條之 3 第 2 項（年金保險）：</strong>保險契約載有於被保險人死亡後<strong>給付年金</strong>者，其受益人準用第一百十條至第一百十三條規定。（<span class="text-rose-700 font-bold">限給付期保證年金，累積期返還保價金不適用</span>）</p>
+                        <p>• <strong>第 130 條（健康保險）：</strong>條文<strong>未準用</strong>第 112 條。</p>
+                    </div>
+                `
+            },
+            civil_inheritance: {
+                category: "法理二：民事繼承、債務與特留分法源",
+                title: "《民法》繼承編關鍵條文（第 1148 條、第 1223 條）",
+                headerBg: "bg-cyan-800",
+                body: `
+                    <div class="bg-cyan-50/70 border-l-4 border-cyan-700 p-4 rounded-r-xl space-y-2">
+                        <p class="font-bold text-cyan-900">《民法》第 1148 條（繼承之標的與限定責任）</p>
+                        <p><strong>第 1 項：</strong>繼承人自繼承開始時，除本法另有規定外，承受被繼承人財產上之一切權利、義務。但權利、義務專屬於被繼承人本身者，不在此限。</p>
+                        <p><strong>第 2 項：</strong>繼承人對於被繼承人之債務，以因繼承所得遺產為限，負清償責任。</p>
+                    </div>
+                    <div class="bg-cyan-50/70 border-l-4 border-cyan-700 p-4 rounded-r-xl space-y-2">
+                        <p class="font-bold text-cyan-900">《民法》第 1223 條（特留分之決定）</p>
+                        <p>繼承人之特留分，依左列各款之規定：</p>
+                        <ul class="list-none pl-2 space-y-1">
+                            <li>一、直系血親卑親屬之特留分，為其應繼分二分之一。</li>
+                            <li>二、父母之特留分，為其應繼分二分之一。</li>
+                            <li>三、配偶之特留分，為其應繼分二分之一。</li>
+                            <li>四、兄弟姊妹之特留分，為其應繼分三分之一。<span class="text-xs font-bold text-rose-700">（※註）</span></li>
+                            <li>五、祖父母之特留分，為其應繼分三分之一。</li>
+                        </ul>
+                        <p class="text-xs md:text-sm text-rose-800 bg-rose-50 border border-rose-200 rounded-lg p-2.5 mt-2">
+                            <strong>※ 修法動態備註：</strong>民國 115 年 8 月 17 日修正公布之《民法》第 1223 條（自公布六個月後，即 116 年 2 月 17 日施行），已刪除「兄弟姊妹之特留分」，僅保留配偶、直系血親卑親屬、父母（各為應繼分 1/2）及祖父母（應繼分 1/3）。
+                        </p>
+                    </div>
+                `
+            },
+            amt_12: {
+                category: "法理三：最低稅負制計入項目法源",
+                title: "《所得基本稅額條例》第 12 條（第 1 項）",
+                headerBg: "bg-amber-700",
+                body: `
+                    <div class="bg-amber-50/70 border-l-4 border-amber-600 p-4 rounded-r-xl space-y-2.5 text-sm md:text-base">
+                        <p class="font-bold text-amber-900">第 12 條第 1 項（個人基本所得額之計算）</p>
+                        <p>個人之基本所得額，為依所得稅法規定計算之綜合所得淨額，加計下列各款金額後之合計數：</p>
+                        <p><strong>一、</strong>未計入綜合所得總額之非中華民國來源所得、依香港澳門關係條例第二十八條第一項規定免納所得稅之所得。但一申報戶全年之本款所得合計數未達新臺幣一百萬元者，免予計入。</p>
+                        <p class="bg-white/95 p-3 rounded-lg border-2 border-amber-400"><strong class="text-amber-900">二、本條例施行後所訂立受益人與要保人非屬同一人之人壽保險及年金保險，受益人受領之保險給付。但死亡給付每一申報戶全年合計數在新臺幣三千萬元以下部分，免予計入。</strong></p>
+                        <p><strong>三、</strong>下列有價證券之交易所得：<br>
+                        （一）未在證券交易所上市或未在證券商營業處所買賣之公司所發行或私募之股票、新股權利證書、股款繳納憑證及表明其權利之證書。但其發行或私募公司，屬中央目的事業主管機關核定之國內高風險新創事業公司，且交易時該公司設立未滿五年者，免予計入。<br>
+                        （二）私募證券投資信託基金之受益憑證。</p>
+                        <p><strong>四、</strong>依所得稅法或其他法律規定於申報綜合所得稅時減除之非現金捐贈金額。</p>
+                        <p><strong>五、</strong>本條例施行後法律新增之減免綜合所得稅之所得額或扣除額，經財政部公告者。</p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 p-3.5 rounded-xl text-sm text-slate-700">
+                        <strong class="text-slate-900">📌 物價指數調整標準：</strong>條文原定之死亡給付免計入額度新臺幣 3,000 萬元，依同條例第 12 條第 4 項物價指數連動調整，<strong>113～115 年度現行標準為每申報戶全年新臺幣 3,740 萬元</strong>（本條例施行日為民國 95 年 1 月 1 日）。
+                    </div>
+                `
+            },
+            amt_13: {
+                category: "法理三：最低稅負制稅額計算與扣除額法源",
+                title: "《所得基本稅額條例》第 13 條",
+                headerBg: "bg-amber-700",
+                body: `
+                    <div class="bg-amber-50/70 border-l-4 border-amber-600 p-4 rounded-r-xl space-y-2.5 text-sm md:text-base">
+                        <p class="font-bold text-amber-900">第 13 條（個人基本稅額之計算與海外稅額扣抵）</p>
+                        <p><strong>第 1 項：</strong>個人之基本稅額，為依第十二條及前條第一項規定計算之基本所得額扣除新臺幣六百萬元後，按百分之二十計算之金額。但有第十二條第一項第一款規定之所得者，其已依所得來源地稅法規定繳納之所得稅，得扣抵之。扣抵之數不得超過因加計該項所得，而依前段規定計算增加之基本稅額。</p>
+                        <p><strong>第 2 項：</strong>前項扣抵，應提出所得來源地稅務機關發給之同一年度納稅憑證，並取得所在地中華民國使領館或其他經中華民國政府認許機構之簽證。</p>
+                        <p><strong>第 3 項：</strong>第一項規定之扣除金額，其計算調整及公告方式，準用第三條第二項規定。</p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 p-3.5 rounded-xl text-sm text-slate-700">
+                        <strong class="text-slate-900">📌 物價指數調整標準：</strong>條文原定之基本所得額扣除額新臺幣 600 萬元，依物價指數連動調整，<strong>113～115 年度現行標準為每申報戶新臺幣 750 萬元</strong>。計算出基本稅額後，須再與一般所得稅額比較，兩者取其高繳納（即僅補繳差額）。
+                    </div>
+                `
+            }
+        };
+
+        function openLawModal(lawKey) {
+            const data = lawDatabase[lawKey];
+            if (!data) return;
+            const modal = document.getElementById('law-modal');
+            const header = document.getElementById('law-modal-header');
+            document.getElementById('law-modal-category').textContent = data.category;
+            document.getElementById('law-modal-title').textContent = data.title;
+            document.getElementById('law-modal-body').innerHTML = data.body;
+            header.className = `px-5 py-4 flex items-center justify-between gap-3 text-white shrink-0 ${data.headerBg}`;
+            modal.classList.add('open');
+        }
+
+        function closeLawModal() {
+            const modal = document.getElementById('law-modal');
+            if (modal) modal.classList.remove('open');
+        }
+
+        function handleModalBackdrop(event) {
+            if (event.target.id === 'law-modal') {
+                closeLawModal();
+            }
+        }
+
+        // Keyboard Left/Right arrow navigation & Esc handling
         document.addEventListener('keydown', (e) => {
-            if (!document.body.classList.contains('projection-mode')) return;
+            const modal = document.getElementById('law-modal');
+            const isModalOpen = modal && modal.classList.contains('open');
+
             if (e.key === 'Escape') {
-                document.body.classList.remove('projection-mode');
+                if (isModalOpen) {
+                    closeLawModal();
+                    return;
+                }
+                if (document.body.classList.contains('projection-mode')) {
+                    document.body.classList.remove('projection-mode');
+                }
                 return;
             }
+
+            if (isModalOpen || !document.body.classList.contains('projection-mode')) return;
             const idx = tabOrder.indexOf(currentTab);
             if (idx === -1) return;
             if (e.key === 'ArrowRight' && idx < tabOrder.length - 1) {
@@ -1085,14 +1327,14 @@
                         `).join('')}
                     </div>
                     <div class="mt-2 text-center text-xs md:text-sm font-bold text-emerald-900 bg-white/90 rounded-lg py-1.5 px-2 border border-emerald-200">
-                        《保險法》§112 防火牆 → 其他繼承人無權要求均分
+                        <button type="button" onclick="openLawModal('insurance_112')" class="underline decoration-emerald-600 decoration-2 underline-offset-2 hover:text-emerald-700 cursor-pointer">📖 《保險法》§112</button> 防火牆 → 其他繼承人無權要求均分
                     </div>
                 `,
                 block2Text: `
                     <ul class="space-y-1">
                         <li>• <strong>定向傳承：</strong>僅指定特定 1 人為受益人，保險金 100% 歸其專屬所有。</li>
                         <li>• <strong>防堵爭產：</strong>其餘 2 位繼承人原則上<strong>無法主張特留分</strong>或平分。</li>
-                        <li>• <strong>留意例外：</strong>年金險「累積期」返還保價金不適用 §112，仍入遺產。</li>
+                        <li>• <strong>留意例外：</strong>年金險「累積期」返還保價金不適用 <button type="button" onclick="openLawModal('insurance_112')" class="font-bold text-cyan-800 underline decoration-dotted hover:text-cyan-600 cursor-pointer">§112</button>，仍入遺產。</li>
                     </ul>
                 `,
                 block3Visual: `
